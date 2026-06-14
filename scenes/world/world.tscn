@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx87f4vjhj3p"]
+
+[ext_resource type="Script" path="res://scenes/world/world.gd" id="1_world"]
+
+[node name="World" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_world")
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+
+[node name="ObjectLayer" type="TileMapLayer" parent="."]
+y_sort_enabled = true
+
+[node name="CanopyLayer" type="TileMapLayer" parent="."]
+z_index = 1
+
+[node name="ResourceNodes" type="Node2D" parent="."]
+
+[node name="Structures" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
