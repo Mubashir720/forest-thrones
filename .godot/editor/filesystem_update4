@@ -1,5 +1,0 @@
-res://scenes/combat/capture_system.gd
-res://scenes/world/world.gd
-res://scenes/player/player.gd
-res://scenes/player/states/dead_state.gd
-res://scenes/combat/weapons/weapon_base.gd

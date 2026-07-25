@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://scenes/economy/npc_vendor.gd" id="1_vendor"]
 
-[node name="NPCVendor" type="StaticBody2D"]
+[node name="NPCVendor" type="Node3D"]
 script = ExtResource("1_vendor")

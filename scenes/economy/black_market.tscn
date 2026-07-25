@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://scenes/economy/black_market.gd" id="1_market"]
 
-[node name="BlackMarket" type="Node2D"]
+[node name="BlackMarket" type="Node3D"]
 script = ExtResource("1_market")

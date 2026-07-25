@@ -1,25 +1,8 @@
 extends PlayerState
 
-func enter(_params: Dictionary = {}) -> void:
-    player.velocity = Vector2.ZERO
-
 func physics_update(_delta: float) -> void:
-    var input_dir = Vector2.ZERO
-    if Input.is_action_pressed("move_right"): input_dir.x += 1
-    if Input.is_action_pressed("move_left"): input_dir.x -= 1
-    if Input.is_action_pressed("move_down"): input_dir.y += 1
-    if Input.is_action_pressed("move_up"): input_dir.y -= 1
-    
-    if input_dir != Vector2.ZERO:
-        input_dir = input_dir.normalized()
-        var iso_vel = Vector2.ZERO
-        iso_vel.x = (input_dir.x - input_dir.y)
-        iso_vel.y = (input_dir.x + input_dir.y) * 0.5
-        iso_vel = iso_vel.normalized()
-        player.set_face_direction(iso_vel)
-        
-        # GDD Section 9: Crawl speed 20 px/s
-        player.velocity = iso_vel * 20.0
-        player.move_and_slide()
-    else:
-        player.velocity = Vector2.ZERO
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if player and player is CharacterBody3D:
+		var dir := Vector3(input_dir.x, 0, input_dir.y).normalized()
+		player.velocity = dir * Constants.DOWNED_CRAWL_SPEED * 0.05
+		player.move_and_slide()

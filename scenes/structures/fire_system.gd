@@ -3,7 +3,7 @@ extends Node
 var burning_list: Array = []
 var _spread_timer := 0.0
 const SPREAD_INTERVAL := 3.0 # Check fire spread every 3 seconds (GDD §3.4)
-const SPREAD_DISTANCE := 130.0 # ~2 tiles distance
+const SPREAD_DISTANCE := 4.0 # 2 tiles * 2.0 units/tile in 3D world space
 
 func register_burning(structure: StructureBase) -> void:
 	if not burning_list.has(structure):
@@ -34,7 +34,7 @@ func _check_fire_spread() -> void:
 		for struct in all_structures:
 			if not is_instance_valid(struct) or struct == burning:
 				continue
-			if struct.state == StructureBase.StructureState.BURNING or struct.state == StructureBase.StructureState.DESTROYED:
+			if struct.current_state == StructureBase.StructureState.BURNING or struct.current_state == StructureBase.StructureState.DESTROYED:
 				continue
 			if not struct.is_flammable:
 				continue
@@ -59,9 +59,9 @@ func _check_squad_base_burning(squad_id: int) -> void:
 	var burning_count = 0
 	
 	for s in all_structs:
-		if s.squad_id == squad_id and s.state != StructureBase.StructureState.DESTROYED:
+		if s.squad_id == squad_id and s.current_state != StructureBase.StructureState.DESTROYED:
 			squad_structs.append(s)
-			if s.state == StructureBase.StructureState.BURNING:
+			if s.current_state == StructureBase.StructureState.BURNING:
 				burning_count += 1
 				
 	# GDD: Forest Curse triggers if entire squad base is burning/destroyed by enemies

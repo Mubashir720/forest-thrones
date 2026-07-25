@@ -11,7 +11,7 @@ extends CanvasLayer
 @onready var ticker_label: Label = %TickerLabel
 @onready var ticker_panel: PanelContainer = %TickerPanel
 
-var _player_ref: Node2D = null
+var _player_ref: Node3D = null
 
 func _ready() -> void:
 	# Style HPBar
@@ -126,7 +126,7 @@ func _style_bar(bar: ProgressBar, fill_color: Color, bg_color: Color) -> void:
 	bar.add_theme_stylebox_override("fill", sb_fill)
 	bar.add_theme_stylebox_override("background", sb_bg)
 
-func set_player(player: Node2D) -> void:
+func set_player(player: Node3D) -> void:
 	_player_ref = player
 
 func show_ticker_message(msg: String) -> void:
@@ -150,13 +150,13 @@ func _on_treasury_stolen(thief, squad_id: int, amount: int) -> void:
 func _on_treasury_destroyed(squad_id: int, scatter_amount: int) -> void:
 	show_ticker_message("Treasury of Squad %d was destroyed! %d Gold scattered!" % [squad_id, scatter_amount])
 
-func _on_ransom_posted(captor_squad_id: int, prisoner: Node2D, amount: int) -> void:
+func _on_ransom_posted(captor_squad_id: int, prisoner: Node3D, amount: int) -> void:
 	show_ticker_message("RANSOM: Squad %d has posted %d Gold ransom for %s!" % [captor_squad_id, amount, prisoner.name])
 
-func _on_ransom_paid(payer_squad, prisoner: Node2D, amount: int) -> void:
+func _on_ransom_paid(payer_squad, prisoner: Node3D, amount: int) -> void:
 	show_ticker_message("RANSOM PAID: %s was released for %d Gold!" % [prisoner.name, amount])
 
-func _on_ransom_outbid(bidder_squad, prisoner: Node2D, amount: int) -> void:
+func _on_ransom_outbid(bidder_squad, prisoner: Node3D, amount: int) -> void:
 	show_ticker_message("PRISONER STOLEN: Squad %d outbid and claimed %s!" % [bidder_squad.squad_id, prisoner.name])
 
 func _on_legendary_moment(moment_type: String, _involved_players: Array) -> void:
@@ -168,7 +168,7 @@ func _on_legendary_moment(moment_type: String, _involved_players: Array) -> void
 		"shipment_crate_looted":
 			show_ticker_message("SHIPMENT CLAIMED: A squad has successfully looted the supply crate!")
 
-func _on_level_up(player: Node2D, new_level: int) -> void:
+func _on_level_up(player: Node3D, new_level: int) -> void:
 	if is_instance_valid(player) and player == _player_ref:
 		show_ticker_message("👑 LEVEL UP! Reached Level %d! (+25 Gold, +10 Wood, +10 Stone) 👑" % new_level)
 		

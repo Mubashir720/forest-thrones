@@ -1,43 +1,34 @@
-extends RefCounted
-class_name PlayerStateMachine
+extends Node
 
-var states: Dictionary = {}
+@export var initial_state: String = "idle"
+
 var current_state: PlayerState = null
-var player_ref: CharacterBody2D = null
+var states: Dictionary = {}
+var player: Node3D = null
 
-func init_states(player: CharacterBody2D) -> void:
-    player_ref = player
-    
-    # Preload and instantiate all states for Phase 2-4 FSM
-    _register_state("idle", load("res://scenes/player/states/idle_state.gd").new())
-    _register_state("walk", load("res://scenes/player/states/walk_state.gd").new())
-    _register_state("downed", load("res://scenes/player/states/downed_state.gd").new())
-    _register_state("dead", load("res://scenes/player/states/dead_state.gd").new())
-    _register_state("harvest", load("res://scenes/player/states/harvest_state.gd").new())
-    _register_state("build", load("res://scenes/player/states/build_state.gd").new())
-    _register_state("attack", load("res://scenes/player/states/attack_state.gd").new())
-    _register_state("carriage", load("res://scenes/player/states/carriage_state.gd").new())
-    
-    transition_to("idle")
+func _ready() -> void:
+	player = get_parent() as Node3D
+	for child in get_children():
+		if child is PlayerState:
+			states[child.name.to_lower().replace("state", "")] = child
+			child.player = player
+			
+	if initial_state in states:
+		transition_to(initial_state)
 
-func _register_state(state_name: String, state_obj: PlayerState) -> void:
-    state_obj.player = player_ref
-    states[state_name] = state_obj
+func transition_to(target_state_name: String, params: Dictionary = {}) -> void:
+	if current_state:
+		current_state.exit()
+		
+	var key = target_state_name.to_lower().replace("state", "")
+	if key in states:
+		current_state = states[key]
+		current_state.enter(params)
 
-func transition_to(state_name: String, params: Dictionary = {}) -> void:
-    if not states.has(state_name):
-        return
-        
-    if current_state:
-        current_state.exit()
-        
-    current_state = states[state_name]
-    current_state.enter(params)
+func _process(delta: float) -> void:
+	if current_state:
+		current_state.update(delta)
 
-func update(delta: float) -> void:
-    if current_state:
-        current_state.update(delta)
-
-func physics_update(delta: float) -> void:
-    if current_state:
-        current_state.physics_update(delta)
+func _physics_process(delta: float) -> void:
+	if current_state:
+		current_state.physics_update(delta)

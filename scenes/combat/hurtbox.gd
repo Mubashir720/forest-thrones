@@ -1,19 +1,11 @@
-extends Area2D
-class_name Hurtbox
-## Hurtbox — Passive receive-damage volume.
-## Attached to every damageable entity. Receives signals from Hitbox overlaps.
+extends Area3D
 
-signal damage_received(amount: float, knockback: Vector2, attacker: Node)
-
-# The entity that owns this hurtbox
-var owner_entity: Node = null
+@export var owner_entity: Node3D = null
 
 func _ready() -> void:
-	collision_layer = 3
-	collision_mask  = 0
-	monitoring = false
-	monitorable = true
+	collision_layer = 2
+	collision_mask = 4
 
-## Called by Hitbox via CombatManager when a hit is confirmed
-func receive_hit(amount: float, knockback: Vector2, attacker: Node) -> void:
-	damage_received.emit(amount, knockback, attacker)
+func take_damage(amount: float) -> void:
+	if owner_entity and owner_entity.has_method("take_damage"):
+		owner_entity.take_damage(amount)

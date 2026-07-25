@@ -1,13 +1,11 @@
 extends PlayerState
 
 func enter(_params: Dictionary = {}) -> void:
-	player.velocity = Vector2.ZERO
+	if player and player is CharacterBody3D:
+		player.velocity = Vector3.ZERO
 
 func physics_update(_delta: float) -> void:
-	var input_dir = Vector2.ZERO
-	if Input.is_action_pressed("move_right"): input_dir.x += 1
-	if Input.is_action_pressed("move_left"):  input_dir.x -= 1
-	if Input.is_action_pressed("move_down"):  input_dir.y += 1
-	if Input.is_action_pressed("move_up"):    input_dir.y -= 1
-	if input_dir != Vector2.ZERO:
-		player.state_machine.transition_to("walk")
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if input_dir.length_squared() > 0.01:
+		if player and "state_machine" in player and player.state_machine:
+			player.state_machine.transition_to("walk")
