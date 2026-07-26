@@ -1,5 +1,5 @@
 72322a848ab928aa5c89f0cb78209805
-::res://::1785022879
+::res://::1785054869
 icon.svg::CompressedTexture2D::8414136648250441771::1781437255::1781437424::1::::<><><>0<>0<>8154d9a1dc20c8bacbba736a35a1a6ad<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 README.md::TextFile::-1::1781438661::0::1::::<><><>0<>0<><>::
 ::res://assets/::1785014980
@@ -9,10 +9,10 @@ curse_aura.gdshader::Shader::54228114463605730::1785014992::0::1::::<><><>0<>0<>
 hit_flash.gdshader::Shader::3222550491609623020::1785014986::0::1::::<><><>0<>0<><>::
 ::res://scenes/::1785015018
 ::res://scenes/beasts/::1785015077
-beast_animator.gd::GDScript::2955180382401058675::1785015005::0::1::::<>Node<><>0<>0<><>::
+beast_animator.gd::GDScript::2955180382401058675::1785052358::0::1::::<>Node<><>0<>0<><>::
 beast_base.gd::GDScript::555768387254394138::1785013799::0::1::::<>CharacterBody3D<><>0<>0<><>::
 beast_base.tscn::PackedScene::-1::1785016506::0::1::::<><><>0<>0<><>::res://scenes/beasts/beast_base.gd
-beast_factory.gd::GDScript::4654292738153094483::1785013793::0::1::::<>RefCounted<><>0<>0<><>::
+beast_factory.gd::GDScript::4654292738153094483::1785052293::0::1::::<>RefCounted<><>0<>0<><>::
 mutation_wave.gd::GDScript::6674841533459685538::1781428693::0::1::::<>Node<><>0<>0<><>::
 ::res://scenes/beasts/types/::1783085533
 boar.gd::GDScript::8445006587324210728::1785015943::0::1::::<>CharacterBody3D<><>0<>0<><>::
@@ -63,11 +63,11 @@ post_match_summary.gd::GDScript::1796468807145089792::1783085533::0::1::::<>Canv
 post_match_summary.tscn::PackedScene::-1::1785020444::0::1::::<><><>0<>0<><>::res://scenes/hud/post_match_summary.gd
 ui_theme.gd::GDScript::2375098855897831094::1785015012::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://scenes/lighting/::1785015078
-day_night_controller.gd::GDScript::6394312732386192008::1785013683::0::1::::<>Node3D<><>0<>0<><>::
+day_night_controller.gd::GDScript::6394312732386192008::1785054829::0::1::::<>Node3D<><>0<>0<><>::
 day_night_cycle.gd::GDScript::8709400033540676610::1783085533::0::1::::<>CanvasModulate<><>0<>0<><>::
 day_night_cycle.tscn::PackedScene::-1::1785020444::0::1::::<><><>0<>0<><>::res://scenes/lighting/day_night_cycle.gd
 ::res://scenes/main/::1785021169
-environment.tres::Environment::-1::1785016557::0::1::::<><><>0<>0<><>::
+environment.tres::Environment::-1::1785054821::0::1::::<><><>0<>0<><>::
 isometric_camera.gd::GDScript::1635595488496897272::1785015637::0::1::::<>Camera3D<><>0<>0<><>::
 main.tscn::PackedScene::-1::1785020146::0::1::::<><><>0<>0<><>::res://scenes/main/isometric_camera.gd<>res://scenes/lighting/day_night_controller.gd<>res://scenes/main/environment.tres<>res://scenes/world/world.gd<>res://scenes/hud/game_hud.tscn
 ::res://scenes/matchmaking/::1783085533
@@ -109,7 +109,7 @@ walk_state.gd::GDScript::6044735258608256284::1785015226::0::1::::<>PlayerState<
 battle_pass_ui.gd::GDScript::5927967730972037929::1785015973::0::1::::<>Control<><>0<>0<><>::
 battle_pass_ui.tscn::PackedScene::-1::1785020444::0::1::::<><><>0<>0<><>::res://scenes/progression/battle_pass_ui.gd
 ::res://scenes/resources/::1783085533
-resource_node.gd::GDScript::2718180764683418887::1785019863::0::1::::<>StaticBody3D<><>0<>0<><>::
+resource_node.gd::GDScript::2718180764683418887::1785054811::0::1::::<>StaticBody3D<><>0<>0<><>::
 resource_node.tscn::PackedScene::4339806955496450227::1785020514::0::1::::<><><>0<>0<><>::res://scenes/resources/resource_node.gd
 resource_spawner.gd::GDScript::6898484423554879866::1785020424::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://scenes/roles/::1781429743
@@ -137,7 +137,7 @@ fire_system.gd::GDScript::3578003909795844934::1785015443::0::1::::<>Node<><>0<>
 structure_base.gd::GDScript::5660994964949093863::1785018876::0::1::::StructureBase<>StaticBody3D<><>0<>0<><>::
 structure_base.tscn::PackedScene::-1::1785016480::0::1::::<><><>0<>0<><>::res://scenes/structures/structure_base.gd
 structure_data.gd::GDScript::8219465028167938441::1781426164::0::1::::StructureData<>Resource<><>0<>0<><>::
-structure_factory.gd::GDScript::3010763570483486794::1785016318::0::1::::<>RefCounted<><>0<>0<><>::
+structure_factory.gd::GDScript::3010763570483486794::1785054781::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://scenes/structures/buildings/::1783085533
 bear_trap.gd::GDScript::3064869187583112863::1785020839::0::1::::<>StructureBase<><>0<>0<><>::
 cage_basic.gd::GDScript::5265870001167996197::1785020824::0::1::::<>StructureBase<><>0<>0<><>::
@@ -156,9 +156,9 @@ traitor_system.gd::GDScript::4189118256331406880::1785013808::0::1::::<>Node<><>
 tutorial_manager.gd::GDScript::7539582608140656311::1783085533::0::1::::TutorialManager<>CanvasLayer<><>0<>0<><>::
 tutorial_manager.tscn::PackedScene::-1::1785020444::0::1::::<><><>0<>0<><>::res://scenes/tutorial/tutorial_manager.gd
 ::res://scenes/world/::1785015078
-map_generator.gd::GDScript::2046811533950451385::1785019096::0::1::::<>RefCounted<><>0<>0<><>::
-prop_factory.gd::GDScript::7454875431932124326::1785019096::0::1::::<>RefCounted<><>0<>0<><>::
-tile_mesh_factory.gd::GDScript::6214763940434273937::1785015742::0::1::::<>RefCounted<><>0<>0<><>::
+map_generator.gd::GDScript::2046811533950451385::1785054799::0::1::::<>RefCounted<><>0<>0<><>::
+prop_factory.gd::GDScript::7454875431932124326::1785054759::0::1::::<>RefCounted<><>0<>0<><>::
+tile_mesh_factory.gd::GDScript::6214763940434273937::1785054791::0::1::::<>RefCounted<><>0<>0<><>::
 world.gd::GDScript::5748333330546078672::1785019999::0::1::::<>Node3D<><>0<>0<><>::
 world.tscn::PackedScene::189919490168225811::1785020606::0::1::::<><><>0<>0<><>::res://scenes/world/world.gd
 ::res://scenes/zone_shrink/::1781429743
