@@ -32,8 +32,8 @@ var build_time_remaining: float = 0.0
 
 func _ready() -> void:
 	add_to_group("structures")
-	collision_layer = 9
-	collision_mask = 3
+	collision_layer = 1
+	collision_mask = 1
 	
 	if data:
 		max_hp = data.max_hp

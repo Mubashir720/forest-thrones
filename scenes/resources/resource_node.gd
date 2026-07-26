@@ -1,7 +1,7 @@
 extends StaticBody3D
 
 # ═══════════════════════════════════════════════════════════════════════════════
-#  RESOURCE NODE — Production-Quality Visual Nodes & Harvest Feedback
+#  RESOURCE NODE — Solid Physics Collision & Harvest Animations
 # ═══════════════════════════════════════════════════════════════════════════════
 
 const PropFactory = preload("res://scenes/world/prop_factory.gd")
@@ -21,7 +21,7 @@ var _respawn_timer: float = 0.0
 func _ready() -> void:
 	current_hits = max_hits
 	collision_layer = 1
-	collision_mask = 3
+	collision_mask = 1
 	add_to_group("resource_nodes")
 	_build_3d_visual()
 
@@ -46,21 +46,23 @@ func _build_3d_visual() -> void:
 			node_prop = PropFactory.build_tree("pine")
 
 	if node_prop:
-		# If node_prop is a StaticBody3D (from PropFactory), extract its children to avoid nested physics bodies
 		if node_prop is StaticBody3D:
 			for child in node_prop.get_children():
-				node_prop.remove_child(child)
-				_visual.add_child(child)
+				if child is CollisionShape3D:
+					# Duplicate collision shape and attach DIRECTLY to self (StaticBody3D) so physics engine recognizes it!
+					var col_dup = child.duplicate()
+					add_child(col_dup)
+				else:
+					node_prop.remove_child(child)
+					_visual.add_child(child)
 			node_prop.queue_free()
 		else:
 			_visual.add_child(node_prop)
-
-	# Setup collision shape
-	var col := CollisionShape3D.new()
-	var cyl := CylinderShape3D.new()
-	cyl.radius = 0.45; cyl.height = 1.8
-	col.shape = cyl; col.position.y = 0.90
-	add_child(col)
+			var col := CollisionShape3D.new()
+			var cyl := CylinderShape3D.new()
+			cyl.radius = 0.45; cyl.height = 1.8
+			col.shape = cyl; col.position.y = 0.90
+			add_child(col)
 
 func _process(delta: float) -> void:
 	if state == NodeState.RESPAWNING:
@@ -83,7 +85,7 @@ func _play_hit_effect() -> void:
 	var tween = create_tween().set_parallel(true)
 	tween.tween_property(_visual, "scale", Vector3(1.15, 0.85, 1.15), 0.06)
 	tween.tween_property(_visual, "rotation:z", deg_to_rad(randf_range(-8.0, 8.0)), 0.06)
-	
+
 	var tween2 = create_tween().set_parallel(true)
 	tween2.chain().tween_property(_visual, "scale", Vector3(1.0, 1.0, 1.0), 0.10)
 	tween2.chain().tween_property(_visual, "rotation:z", 0.0, 0.10)
@@ -93,7 +95,7 @@ func _deplete(player: Node3D) -> void:
 	if player and player.has_method("add_resource"):
 		player.add_resource(resource_type, amount)
 	EventBus.resource_harvested.emit(resource_type, amount, global_position)
-	
+
 	var tween = create_tween()
 	tween.tween_property(_visual, "scale", Vector3(0.01, 0.01, 0.01), 0.25)
 	tween.tween_callback(func():

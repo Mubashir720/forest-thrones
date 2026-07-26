@@ -63,8 +63,8 @@ func _spawn_base_structure(type_key: String, pos: Vector3) -> void:
 	var sb := StaticBody3D.new()
 	sb.name = \"Base_\" + type_key
 	sb.position = pos
-	sb.collision_layer = 9
-	sb.collision_mask = 3
+	sb.collision_layer = 1
+	sb.collision_mask = 1
 
 	var visual = StructureFactory.build_structure(type_key)
 	sb.add_child(visual)
