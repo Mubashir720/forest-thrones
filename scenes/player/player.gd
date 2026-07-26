@@ -28,25 +28,16 @@ var _downed_bleed_timer: float = 0.0
 # Walk animation references
 var character_visual: Node3D = null
 var _walk_t: float = 0.0
-var _left_leg: Node3D = null
-var _right_leg: Node3D = null
-var _left_arm: Node3D = null
-var _right_arm: Node3D = null
 
 func _ready() -> void:
-	collision_layer = 2
-	collision_mask = 255
-	character_visual = CharacterFactory.create_character_by_archetype(GameManager.selected_archetype_id)
-	add_child(character_visual)
-	_setup_limb_references()
+	# Layer 1 = World Environment, Props, Structures, Buildings
+	# Layer 2 = Entities (Player / NPCs / Beasts)
+	collision_layer = 1 | 2
+	collision_mask = 1 | 2 | 4 | 8 | 16
 
-func _setup_limb_references() -> void:
-	if not character_visual:
-		return
-	_left_arm  = character_visual.get_node_or_null("LimbPivot_LA")
-	_right_arm = character_visual.get_node_or_null("LimbPivot_RA")
-	_left_leg  = character_visual.get_node_or_null("LimbPivot_LL")
-	_right_leg = character_visual.get_node_or_null("LimbPivot_RL")
+	var archetype_id = GameManager.selected_archetype_id if GameManager.selected_archetype_id != "" else "warlord"
+	character_visual = CharacterFactory.create_character_by_archetype(archetype_id)
+	add_child(character_visual)
 
 func _physics_process(delta: float) -> void:
 	if hp_state == HPState.DOWNED:
@@ -82,11 +73,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, move_speed)
 		velocity.z = move_toward(velocity.z, 0, move_speed)
 
+	# Solid physics collision movement
 	move_and_slide()
 	_animate_walk(is_moving, delta)
 
 func _process_downed(delta: float) -> void:
-	# GDD §9: Downed state — bleed 1 HP per 3s, die in 30s
 	_downed_bleed_timer += delta
 	if _downed_bleed_timer >= 3.0:
 		_downed_bleed_timer = 0.0
@@ -122,12 +113,10 @@ func _update_hp_state() -> void:
 	else:
 		hp_state = HPState.HEALTHY
 
-## GDD §5: Add harvested resources to inventory
 func add_resource(resource_type: Constants.ResourceType, amount: int) -> void:
 	var current: int = inventory.get(resource_type, 0)
 	inventory[resource_type] = min(current + amount, max_carry)
 
-## GDD §5: Spend resources (returns false if insufficient)
 func spend_resource(resource_type: Constants.ResourceType, amount: int) -> bool:
 	var current: int = inventory.get(resource_type, 0)
 	if current >= amount:
@@ -138,20 +127,12 @@ func spend_resource(resource_type: Constants.ResourceType, amount: int) -> bool:
 func get_resource_count(resource_type: Constants.ResourceType) -> int:
 	return inventory.get(resource_type, 0)
 
-# ─── Walk Animation ────────────────────────────────────────────────────────────
+# ─── Archetype Animation ───────────────────────────────────────────────────────
+
+const CharacterAnimator = preload("res://scenes/player/character_animator.gd")
+var _animator = CharacterAnimator.new()
 
 func _animate_walk(is_moving: bool, delta: float) -> void:
-	if not (_left_leg and _right_leg and _left_arm and _right_arm):
-		return
-	if is_moving:
-		_walk_t += delta * 8.0
-		var swing := sin(_walk_t) * 0.5
-		_left_leg.rotation.x  = swing
-		_right_leg.rotation.x = -swing
-		_left_arm.rotation.x  = -swing * 0.7
-		_right_arm.rotation.x = swing * 0.4
-	else:
-		_left_leg.rotation.x  = move_toward(_left_leg.rotation.x,  0.0, delta * 5.0)
-		_right_leg.rotation.x = move_toward(_right_leg.rotation.x, 0.0, delta * 5.0)
-		_left_arm.rotation.x  = move_toward(_left_arm.rotation.x,  0.0, delta * 5.0)
-		_right_arm.rotation.x = move_toward(_right_arm.rotation.x, 0.0, delta * 5.0)
+	if character_visual and _animator:
+		var archetype_id = GameManager.selected_archetype_id if GameManager.selected_archetype_id != "" else "warlord"
+		_animator.animate_character(character_visual, archetype_id, is_moving, delta)

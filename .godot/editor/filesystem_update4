@@ -1,5 +1,0 @@
-res://scenes/world/map_generator.gd
-res://scenes/world/tile_mesh_factory.gd
-res://scenes/resources/resource_node.gd
-res://scenes/structures/structure_base.gd
-res://scenes/world/prop_factory.gd

@@ -1,4 +1,4 @@
-extends RefCounted
+extends Node
 class_name PlayerState
 
 var player: Node3D

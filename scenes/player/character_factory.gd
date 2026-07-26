@@ -366,13 +366,14 @@ static func _make_detailed_leg(total_len: float, pants_mat: Material, boot_mat: 
 #  KING ARCHETYPES
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# 1. WARLORD — Spiky Gold Crown, Blood-Red Cape with gold clasp, Broadsword, Heavy build
+# 1. WARLORD — Spiky Gold Crown, Blood-Red Cape, Back Scabbard, Broadsword, Heavy build
 static func create_warlord() -> Node3D:
 	var rig = _make_base_rig(Color(0.29, 0.18, 0.45), Color(0.86, 0.72, 0.53), "heavy")
 	rig.root.name = "Warlord"
 	rig.root.add_child(_make_crown(Color(0.83, 0.69, 0.22), true))
 	rig.root.add_child(_make_cape(Color(0.52, 0.08, 0.12)))
 	rig.root.add_child(_make_chest_plate(Color(0.29, 0.18, 0.45)))
+	rig.root.add_child(_make_back_scabbard())
 	rig.right_arm.add_child(_make_sword())
 	return rig.root
 
@@ -453,6 +454,7 @@ static func create_berserker() -> Node3D:
 	rig.root.add_child(_make_spiked_shoulder(-1))
 	rig.root.add_child(_make_spiked_shoulder(1))
 	rig.root.add_child(_make_war_paint())
+	rig.root.add_child(_make_back_axe_sheaths())
 	rig.left_arm.add_child(_make_axe())
 	rig.right_arm.add_child(_make_axe())
 	return rig.root
@@ -1625,3 +1627,56 @@ static func _make_construction_hammer() -> Node3D:
 	group.add_child(head)
 	group.position = Vector3(0.02, -0.10, 0.05)
 	return group
+
+static func _make_back_scabbard() -> Node3D:
+	var group := Node3D.new()
+	group.name = "BackScabbard"
+
+	var leather_mat := StandardMaterial3D.new()
+	leather_mat.albedo_color = Color(0.28, 0.18, 0.12)
+	leather_mat.roughness = 0.85
+
+	var gold_mat := StandardMaterial3D.new()
+	gold_mat.albedo_color = Color(0.83, 0.69, 0.22)
+	gold_mat.metallic = 0.85
+
+	var scabbard := MeshInstance3D.new()
+	var sm := BoxMesh.new()
+	sm.size = Vector3(0.08, 0.95, 0.04)
+	scabbard.mesh = sm
+	scabbard.material_override = leather_mat
+	scabbard.position = Vector3(0.12, 1.45, -0.26)
+	scabbard.rotation.z = deg_to_rad(-35.0)
+	group.add_child(scabbard)
+
+	var top_trim := MeshInstance3D.new()
+	var tm := BoxMesh.new()
+	tm.size = Vector3(0.10, 0.08, 0.05)
+	top_trim.mesh = tm
+	top_trim.material_override = gold_mat
+	top_trim.position = Vector3(0.38, 1.82, -0.26)
+	top_trim.rotation.z = deg_to_rad(-35.0)
+	group.add_child(top_trim)
+
+	return group
+
+static func _make_back_axe_sheaths() -> Node3D:
+	var group := Node3D.new()
+	group.name = "BackAxeSheaths"
+
+	var leather_mat := StandardMaterial3D.new()
+	leather_mat.albedo_color = Color(0.25, 0.16, 0.11)
+	leather_mat.roughness = 0.90
+
+	for side in [-1, 1]:
+		var sheath := MeshInstance3D.new()
+		var sm := BoxMesh.new()
+		sm.size = Vector3(0.06, 0.65, 0.04)
+		sheath.mesh = sm
+		sheath.material_override = leather_mat
+		sheath.position = Vector3(side * 0.18, 1.40, -0.26)
+		sheath.rotation.z = side * deg_to_rad(30.0)
+		group.add_child(sheath)
+
+	return group
+

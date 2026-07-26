@@ -36,7 +36,7 @@ func play_moment(moment_title: String) -> void:
 	
 	# Center Label
 	label = Label.new()
-	label.text = moment_title.replace("_", " ").upper()
+	label.text = moment_title.replace("_", " ").to_upper()
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.anchors_preset = 8 # center

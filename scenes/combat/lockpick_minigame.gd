@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 	_draw_node.queue_redraw()
 
 func _try_click_tumbler() -> void:
-	var diff := abs(angle_difference(_pick_angle, _sweet_angle))
+	var diff: float = abs(angle_difference(_pick_angle, _sweet_angle))
 	if diff <= SWEET_SPOT_WIDTH:
 		_tumblers_done += 1
 		_new_sweet_spot()
